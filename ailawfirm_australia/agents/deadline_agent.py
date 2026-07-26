@@ -198,6 +198,6 @@ def handle_deadline(query: str) -> dict:
     """Backward-compatible entry point retained for callers from v0.1."""
     result = _result(query)
     # These aliases preserve the v0.1 API while ``handle`` exposes the new API.
-    result["status"] = "stub"
+    result["status"] = "ok"
     result["limitation_note"] = LIMITATION_NOTE
     return result
