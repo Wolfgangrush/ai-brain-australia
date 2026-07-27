@@ -12,7 +12,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
-
 _STORE_PATH = Path(os.path.expanduser("~/.ailawfirm_australia/matters.json"))
 
 

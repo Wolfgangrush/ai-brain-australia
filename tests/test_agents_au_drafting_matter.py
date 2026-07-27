@@ -10,8 +10,6 @@ statement) pointing at draft-with-docx. matter_agent: local store under
 import inspect
 import re
 
-import pytest
-
 from ailawfirm_australia.agents import drafting_agent, matter_agent
 
 FOREIGN_RESIDUE = re.compile(

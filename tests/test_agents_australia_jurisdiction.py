@@ -9,8 +9,6 @@ NO foreign residue (India / Singapore / UK / USA).
 
 import re
 
-import pytest
-
 from ailawfirm_australia.agents import deadline_agent
 
 FOREIGN_RESIDUE = re.compile(
