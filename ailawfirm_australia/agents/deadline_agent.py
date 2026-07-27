@@ -33,10 +33,7 @@ _RULES = (
         None,  # Personal injury has a small compound matching rule.
         "Personal injury",
         "3 years (from discoverability) + 12-year long-stop",
-        (
-            "e.g. Limitation Act 1969 (NSW) Div 6 Pt 2 — varies by "
-            "state/territory; verify"
-        ),
+        ("e.g. Limitation Act 1969 (NSW) Div 6 Pt 2 — varies by state/territory; verify"),
         3,
     ),
     (

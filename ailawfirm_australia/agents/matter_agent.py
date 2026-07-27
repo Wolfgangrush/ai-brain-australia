@@ -117,11 +117,11 @@ def handle(payload: str) -> Dict[str, Any]:
             or lower.startswith("new matter ")
         ):
             if lower.startswith("add matter "):
-                name = text[len("add matter "):].strip()
+                name = text[len("add matter ") :].strip()
             elif lower == "new matter":
                 name = ""
             else:
-                name = text[len("new matter "):].strip()
+                name = text[len("new matter ") :].strip()
             return _add_matter(name)
 
         if lower in ("list matters", "show matters", "my matters"):
@@ -133,11 +133,11 @@ def handle(payload: str) -> Dict[str, Any]:
             or lower.startswith("matter ")
         ):
             if lower.startswith("status of "):
-                name = text[len("status of "):].strip()
+                name = text[len("status of ") :].strip()
             elif lower.startswith("about "):
-                name = text[len("about "):].strip()
+                name = text[len("about ") :].strip()
             else:
-                name = text[len("matter "):].strip()
+                name = text[len("matter ") :].strip()
             return _status_of(name)
 
         return {

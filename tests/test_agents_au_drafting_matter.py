@@ -51,7 +51,12 @@ class TestDraftingAustralia:
         assert "stub" not in out and "v0.2" not in out and "planned for v0.2" not in out
 
     def test_no_foreign_residue(self):
-        for q in ["draft a statement of claim", "draft a writ petition", "draft an SLP", "draft a complaint under FRCP"]:
+        for q in [
+            "draft a statement of claim",
+            "draft a writ petition",
+            "draft an SLP",
+            "draft a complaint under FRCP",
+        ]:
             assert not FOREIGN_RESIDUE.search(_flat(drafting_agent.handle(q))), q
 
 
