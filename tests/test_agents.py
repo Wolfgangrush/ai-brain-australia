@@ -257,19 +257,19 @@ class TestCalendarAgent:
 
 
 class TestStubAgents:
-    def test_matter_agent_stub(self):
+    def test_matter_agent_real(self):
         result = handle_matter("show my matters")
         assert result["agent"] == "matter_agent"
-        assert result["status"] == "stub"
+        assert result["status"] != "stub"
 
-    def test_drafting_agent_stub(self):
-        result = handle_drafting("draft a contract")
+    def test_drafting_agent_real(self):
+        result = handle_drafting("draft a statement of claim")
         assert result["agent"] == "drafting_agent"
-        assert result["status"] == "stub"
-        assert "compliance_note" in result
+        assert result["status"] != "stub"
+        assert "doc_type" in result
 
-    def test_deadline_agent_stub(self):
-        result = handle_deadline("what is the limitation period")
+    def test_deadline_agent_real(self):
+        result = handle_deadline("what is the limitation period for a contract")
         assert result["agent"] == "deadline_agent"
-        assert result["status"] == "stub"
+        assert result["status"] != "stub"
         assert "limitation_note" in result
