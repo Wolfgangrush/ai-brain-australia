@@ -54,4 +54,4 @@ An Australian solo solicitor relying on the prior *"Your data stays on your mach
 
 ---
 
-*[0.1.0]: https://github.com/Wolfgangrush/ai-law-firm-australia/releases/tag/v0.1.0*
+*[0.1.0]: https://github.com/Wolfgangrush/ai-brain-australia/releases/tag/v0.1.0*

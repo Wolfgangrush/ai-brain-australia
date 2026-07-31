@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_URL = "git+https://github.com/Wolfgangrush/ai-law-firm-australia.git"
+REPO_URL = "git+https://github.com/Wolfgangrush/ai-brain-australia.git"
 
 
 def cmd_update(args):

@@ -105,7 +105,7 @@ Top-tier firms have AI procurement teams + compliance officers. Solo practitione
 ### Step 2 — Install Python (one-time) + the tool
 
 ```bash
-pip install git+https://github.com/Wolfgangrush/ai-law-firm-australia.git
+pip install git+https://github.com/Wolfgangrush/ai-brain-australia.git
 ```
 
 ### Step 3 — Connect an AI brain (ONE COMMAND)
@@ -259,7 +259,7 @@ When a new version of AI Brain — Australia is published, you pull it in with *
 ailawfirm-australia update
 ```
 
-Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-law-firm-australia.git`. After it finishes, restart any open `ailawfirm-australia` session so the new skills + prompts load.
+Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-australia.git`. After it finishes, restart any open `ailawfirm-australia` session so the new skills + prompts load.
 
 ### Path 2 — Inside Claude Code
 
@@ -385,7 +385,7 @@ Ships AS-IS without warranty. See [LICENSE](LICENSE).
 
 ## 📞 Support
 
-- **Issues / bugs:** https://github.com/Wolfgangrush/ai-law-firm-australia/issues
+- **Issues / bugs:** https://github.com/Wolfgangrush/ai-brain-australia/issues
 - **Translation help:** [TRANSLATION_HELP_WANTED.md](TRANSLATION_HELP_WANTED.md) (Mandarin · Vietnamese · Arabic native-PRs welcome)
 - **State-specific feature?** Open an issue with `[state-NSW]` / `[state-VIC]` / etc. label
 - **Federal feature?** Open an issue with `[federal]` label

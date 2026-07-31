@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in AI Brain — Australia, please report it via **GitHub Security Advisories** at the repository:
 
-https://github.com/Wolfgangrush/ai-law-firm-australia/security/advisories/new
+https://github.com/Wolfgangrush/ai-brain-australia/security/advisories/new
 
 Or via private email to: rushikesh@mahajan-rush.dev (private channel — please do NOT post vulnerabilities to public GitHub Issues).
 

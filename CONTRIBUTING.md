@@ -5,7 +5,7 @@ Thanks for wanting to help. **AI Brain — Australia** is open source (MIT). Con
 ## Getting started
 
 ```bash
-git clone https://github.com/Wolfgangrush/ai-law-firm-australia.git
+git clone https://github.com/Wolfgangrush/ai-brain-australia.git
 cd ai-law-firm-australia
 pip install -e ".[dev]"
 ```

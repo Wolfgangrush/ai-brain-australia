@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "Rushikesh R. Mahajan (publishing as wolfgang_rush)", email = "advrushikeshravindramahajan@gmail.com"}]
 keywords = ["legal", "australia", "law", "practice-management", "ai", "mcp"]
-urls = {Repository = "https://github.com/Wolfgangrush/ai-law-firm-australia"}
+urls = {Repository = "https://github.com/Wolfgangrush/ai-brain-australia"}
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Legal Industry",
