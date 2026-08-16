@@ -9,7 +9,19 @@ from pathlib import Path
 
 DEFAULT_CONFIG_DIR = os.path.expanduser("~/.ailawfirm-australia")
 DEFAULT_CALENDAR_DIR = os.path.join(DEFAULT_CONFIG_DIR, "calendars")
-DEFAULT_AI_PROVIDER = "ollama"
+DEFAULT_AI_PROVIDER = "cloud"
+
+# Local inference is NOT wired in this release: connect-local writes `ai_provider`
+# into config.json, but brain/llm.py reads its provider from environment variables
+# only and never opens that file. Flip this to True ONLY when llm.py actually routes
+# to a local model, and update DEFAULT_AI_PROVIDER in the same commit.
+LOCAL_TIER_IMPLEMENTED = False
+
+# The next two constants describe the planned local tier (Ollama). They are
+# referenced by the `connect-local` flow and by other modules, but are NOT
+# consulted at inference time in this release — brain/llm.py decides the
+# provider and endpoint from ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN /
+# ANTHROPIC_MODEL environment variables.
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "qwen3:14b"
 DEFAULT_TIMEZONE = "Australia/Sydney"
@@ -43,6 +55,15 @@ class AILawFirmAustraliaConfig:
 
     @property
     def ai_provider(self):
+        """Reported ``ai_provider`` value from config.
+
+        NOTE: in this release this value does NOT determine where inference
+        actually runs. ``brain/llm.py`` decides the provider and endpoint from
+        the ``ANTHROPIC_BASE_URL`` / ``ANTHROPIC_AUTH_TOKEN`` / ``ANTHROPIC_MODEL``
+        environment variables and never opens ``config.json``. The
+        ``ai_provider`` field is therefore descriptive of the *intended* tier
+        only until ``LOCAL_TIER_IMPLEMENTED`` is flipped to ``True``.
+        """
         env_val = os.environ.get("AILAWFIRM_AUS_AI_PROVIDER")
         if env_val:
             return env_val
