@@ -11,17 +11,15 @@ DEFAULT_CONFIG_DIR = os.path.expanduser("~/.ailawfirm-australia")
 DEFAULT_CALENDAR_DIR = os.path.join(DEFAULT_CONFIG_DIR, "calendars")
 DEFAULT_AI_PROVIDER = "cloud"
 
-# Local inference is NOT wired in this release: connect-local writes `ai_provider`
-# into config.json, but brain/llm.py reads its provider from environment variables
-# only and never opens that file. Flip this to True ONLY when llm.py actually routes
-# to a local model, and update DEFAULT_AI_PROVIDER in the same commit.
-LOCAL_TIER_IMPLEMENTED = False
+# Local inference IS wired in this release: connect-local writes `ai_provider`
+# into config.json, and brain/llm.py reads that file on every call to decide
+# between local (Ollama) and cloud. EXPLICIT CONFIG BEATS AMBIENT ENVIRONMENT
+# — see brain/llm.complete() and tests/test_local_provider.py.
+LOCAL_TIER_IMPLEMENTED = True
 
-# The next two constants describe the planned local tier (Ollama). They are
-# referenced by the `connect-local` flow and by other modules, but are NOT
-# consulted at inference time in this release — brain/llm.py decides the
-# provider and endpoint from ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN /
-# ANTHROPIC_MODEL environment variables.
+# Defaults for the local (Ollama) tier. They are written into config.json by
+# `init()` and read at inference time by brain/llm.complete() — never sourced
+# from environment variables, so a stray export cannot redirect local traffic.
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 DEFAULT_OLLAMA_MODEL = "qwen3:14b"
 DEFAULT_TIMEZONE = "Australia/Sydney"
@@ -55,14 +53,14 @@ class AILawFirmAustraliaConfig:
 
     @property
     def ai_provider(self):
-        """Reported ``ai_provider`` value from config.
+        """Resolve the ``ai_provider`` value at runtime.
 
-        NOTE: in this release this value does NOT determine where inference
-        actually runs. ``brain/llm.py`` decides the provider and endpoint from
-        the ``ANTHROPIC_BASE_URL`` / ``ANTHROPIC_AUTH_TOKEN`` / ``ANTHROPIC_MODEL``
-        environment variables and never opens ``config.json``. The
-        ``ai_provider`` field is therefore descriptive of the *intended* tier
-        only until ``LOCAL_TIER_IMPLEMENTED`` is flipped to ``True``.
+        Resolution order: env override (``AILAWFIRM_AUS_AI_PROVIDER``) →
+        ``config.json`` → ``DEFAULT_AI_PROVIDER``. With ``LOCAL_TIER_IMPLEMENTED=True``
+        this value determines WHERE inference runs (read fresh per call by
+        ``brain/llm.complete()``). When set to ``"ollama"`` or ``"local"`` the
+        cloud env-vars are ignored unless ``AILAWFIRM_FORCE_CLOUD=1`` is also
+        exported — see ``brain/llm.py`` and ``tests/test_local_provider.py``.
         """
         env_val = os.environ.get("AILAWFIRM_AUS_AI_PROVIDER")
         if env_val:
