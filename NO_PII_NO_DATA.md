@@ -26,11 +26,11 @@ The publisher (wolfgang_rush) operates **zero infrastructure** that touches your
 
 AI Brain — Australia is **local-first** software. Specifically:
 
-**(1) The codebase contains zero telemetry.** Verify with `grep -ri "telemetry\|analytics\|tracking\|requests.post\|urlopen" ailawfirm_australia/` — should return only legitimate cloud-AI calls (user-initiated, routed direct to your chosen vendor).
+**(1) The codebase contains zero telemetry.** Verify with `grep -ri "telemetry\|analytics\|tracking\|requests.post\|urlopen" aibrain_australia/` — should return only legitimate cloud-AI calls (user-initiated, routed direct to your chosen vendor).
 
 **(2) The publisher operates no server.** No AI Brain Australia API. No cloud service. No database. The publisher's only infrastructure is the GitHub repository.
 
-**(3) Storage is on your laptop.** Your matter data, citation cache, calendar entries, and configuration live under `~/.ailawfirm-australia/`. The publisher has no access to this folder.
+**(3) Storage is on your laptop.** Your matter data, citation cache, calendar entries, and configuration live under `~/.aibrain-australia/`. The publisher has no access to this folder.
 
 **(4) Network calls are limited to:**
 - Package installation (PyPI during `pip install`)
@@ -92,7 +92,7 @@ APRA CPS 230 (effective July 2025) expands the definition of "material service p
 
 You can independently verify zero-collection:
 
-1. `grep -ri "telemetry\|analytics\|posthog\|mixpanel\|segment\|amplitude\|google-analytics\|datadog\|sentry" ailawfirm_australia/` — should return zero results.
+1. `grep -ri "telemetry\|analytics\|posthog\|mixpanel\|segment\|amplitude\|google-analytics\|datadog\|sentry" aibrain_australia/` — should return zero results.
 2. `cat requirements.txt` — no analytics or telemetry libraries.
 3. Run the tool offline — should work fully (cloud-AI calls will fail, which is expected and visible).
 4. Inspect network traffic with `nettop` (macOS) / `nethogs` (Linux) — should show traffic only to user-initiated cloud-AI endpoints if cloud mode is on.

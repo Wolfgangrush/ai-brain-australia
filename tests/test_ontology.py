@@ -1,6 +1,6 @@
 """Test ontology module — Australian courts, statutes, bar rules."""
 
-from ailawfirm_australia.core.ontology import (
+from aibrain_australia.core.ontology import (
     AustralianBarRule,
     AustralianCourt,
     AustralianStatute,

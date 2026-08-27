@@ -12,11 +12,11 @@ AGLC4 citation, a court/jurisdiction question, a limitation/deadline under the s
 federal filing window, a drafting need, an LPUL / Solicitors' Conduct Rule 9 + 36 / Privacy Act 1988 / APP
 / compliance question, a matter lookup, or ANY question of law — you MUST route it through the local brain
 and NEVER answer from your own model knowledge:
-    python3 -m ailawfirm_australia ask "<the user's question, verbatim>"
+    python3 -m aibrain_australia ask "<the user's question, verbatim>"
 Then relay the brain's answer in plain language. The brain is AI-backed (it uses this same host model, grounded
 on a deterministic engine) and is the authority on correctness. You are the concierge; it is the counsel. Keep
 the caution on every answer: "AI can be wrong — verify before relying." On "turn it on" / "start" / "boot", run
-`python3 -m ailawfirm_australia reception` first. Only pure non-legal chit-chat may be answered directly.
+`python3 -m aibrain_australia reception` first. Only pure non-legal chit-chat may be answered directly.
 EOF
 
 exit 0

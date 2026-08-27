@@ -1,7 +1,7 @@
-"""ailawfirm_australia.brain.repl — terminal front door for the brain.
+"""aibrain_australia.brain.repl — terminal front door for the brain.
 
 A small, dependency-free Read–Eval–Print Loop that talks to the brain's
-:class:`ailawfirm_australia.brain.router.think` function. The user types a
+:class:`aibrain_australia.brain.router.think` function. The user types a
 line, the brain classifies + routes it to the matching specialist agent,
 and a readable answer is printed back to the terminal.
 
@@ -25,8 +25,8 @@ import json
 import sys
 from typing import Any, Dict, List, Tuple
 
-from ailawfirm_australia.brain import memory
-from ailawfirm_australia.brain.router import think
+from aibrain_australia.brain import memory
+from aibrain_australia.brain.router import think
 
 # ---------------------------------------------------------------------------
 # Terminal niceties
@@ -201,7 +201,7 @@ def run_ask(query: str) -> int:
 # Banner is module-level so `help` / `?` in the REPL can reprint it
 # without re-running any logic.
 _BANNER = (
-    "ailawfirm_australia brain — terminal front door\n"
+    "aibrain_australia brain — terminal front door\n"
     "  routes to 6 specialists:\n"
     "    📂 matter_agent     — case-file lookup, facts, parties, exhibits\n"
     "    📚 citation_agent   — citations, precedents, statutory references\n"

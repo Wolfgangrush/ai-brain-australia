@@ -1,16 +1,16 @@
 """Test specialist agents — compliance, court, citation, calendar, stubs."""
 
-from ailawfirm_australia.agents.calendar_agent import (
+from aibrain_australia.agents.calendar_agent import (
     AUSTRALIAN_TIMEZONES,
     create_calendar_event,
     list_australian_timezones,
 )
-from ailawfirm_australia.agents.citation_agent import validate_citation
-from ailawfirm_australia.agents.compliance_agent import check_compliance
-from ailawfirm_australia.agents.court_agent import get_art_currency_warning, lookup_court
-from ailawfirm_australia.agents.deadline_agent import handle_deadline
-from ailawfirm_australia.agents.drafting_agent import handle_drafting
-from ailawfirm_australia.agents.matter_agent import handle_matter
+from aibrain_australia.agents.citation_agent import validate_citation
+from aibrain_australia.agents.compliance_agent import check_compliance
+from aibrain_australia.agents.court_agent import get_art_currency_warning, lookup_court
+from aibrain_australia.agents.deadline_agent import handle_deadline
+from aibrain_australia.agents.drafting_agent import handle_drafting
+from aibrain_australia.agents.matter_agent import handle_matter
 
 
 class TestComplianceAgent:

@@ -31,7 +31,7 @@ An Australian solo solicitor relying on the prior *"Your data stays on your mach
 
 ### Added
 
-- **Bootstrap layer:** Forked from MemPalace 3.0.0 (MIT) — package renamed to `ailawfirm_australia`.
+- **Bootstrap layer:** Forked from MemPalace 3.0.0 (MIT) — package renamed to `aibrain_australia`.
 - **Brain layer:** 10-intent classifier (rule-based + keyword) with router dispatching to 7 specialist agents.
 - **7 specialist agents:** compliance_agent (LIVE) · court_agent (LIVE) · citation_agent (LIVE) · calendar_agent (LIVE) · matter_agent (STUB) · drafting_agent (STUB) · deadline_agent (STUB).
 - **3 working MCP tools:** `australia_court_lookup` (Federal + state + ART tribunal) · `australia_citation_validator` (AGLC4 format: medium-neutral + reported) · `australia_calendar_sync` (ICS with multi-TZ Australian support: 8 timezones, DST-aware).
@@ -40,7 +40,7 @@ An Australian solo solicitor relying on the prior *"Your data stays on your mach
 - **LEGAL_EXPOSURE_PLAYBOOK v0.1 compliant from Day 1:** DISCLAIMER.md · NO_PII_NO_DATA.md · SECURITY.md · MODEL_SETUP.md · KNOWLEDGE_PROVENANCE.md · SCOPE.md shipped.
 - **4-language onboarding:** English (authoritative) · Simplified Chinese (简体中文) · Vietnamese (Tiếng Việt) · Arabic (العربية, RTL). AI-assisted with native-PR-welcome pattern.
 - **CLI welcome banner:** G'day · 你好 · Xin chào · مرحبا.
-- **Connect-local one-command CLI:** `ailawfirm-australia connect-local` detects Ollama install, RAM, recommends and downloads model, configures local AI.
+- **Connect-local one-command CLI:** `aibrain-australia connect-local` detects Ollama install, RAM, recommends and downloads model, configures local AI.
 - **83 tests passing** (38+ target exceeded). ruff check + format both green.
 - **Provenance discipline:** Every domain claim traces to `_research/` or `_statute_corpus/` file. AS-OF dated. No TRAINED-only claims.
 - **Pseudonymisation gateway:** Ported from India architecture, adapted for Australian data conventions (AU phone format · TFN format · ABN/ACN format · Medicare number format · driver licence format · Australian postcodes).

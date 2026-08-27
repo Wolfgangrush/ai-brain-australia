@@ -1,4 +1,4 @@
-"""Self-contained update module for ailawfirm-australia.
+"""Self-contained update module for aibrain-australia.
 
 Exposes:
   REPO_URL                       upstream pip source
@@ -62,7 +62,7 @@ def main():
     """Allow  standalone."""
     import argparse
 
-    parser = argparse.ArgumentParser(description="Update ailawfirm_australia from upstream.")
+    parser = argparse.ArgumentParser(description="Update aibrain_australia from upstream.")
     parser.add_argument("--quiet", "-q", action="store_true")
     args = parser.parse_args()
     sys.exit(cmd_update(args))

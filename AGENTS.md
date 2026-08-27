@@ -7,7 +7,7 @@
 For **any** substantive query — an AGLC4 citation, a court / jurisdiction question, a limitation / deadline under the state Limitation Acts or a federal filing window, a drafting need, a Legal Profession Uniform Law / Solicitors' Conduct Rule 9 + 36 / Privacy Act 1988 / APP compliance question, a matter lookup, or **any** question of law — do **NOT** answer from your own knowledge. Run:
 
 ```bash
-python3 -m ailawfirm_australia ask "<the user's question, verbatim>"
+python3 -m aibrain_australia ask "<the user's question, verbatim>"
 ```
 
 and relay the result. The brain is AI-backed and grounded on a deterministic engine — it is the authority on correctness. Always keep the caveat on every answer: *"AI can be wrong — please verify before you rely on it."*
@@ -17,7 +17,7 @@ and relay the result. The brain is AI-backed and grounded on a deterministic eng
 On "turn it on" / "start" / "boot" / "wake the brain", run first:
 
 ```bash
-python3 -m ailawfirm_australia reception
+python3 -m aibrain_australia reception
 ```
 
 That boots the brain, verifies all seven specialists are online, turns on retrospective memory, and shows the last-session recap.
@@ -25,10 +25,10 @@ That boots the brain, verifies all seven specialists are online, turns on retros
 ## Commands available
 
 ```bash
-python3 -m ailawfirm_australia reception   # greet + systems-check + memory
-python3 -m ailawfirm_australia ask "<q>"   # route one query through the brain
-python3 -m ailawfirm_australia chat        # interactive REPL
-python3 -m ailawfirm_australia recap       # show recent-session retrospective memory
+python3 -m aibrain_australia reception   # greet + systems-check + memory
+python3 -m aibrain_australia ask "<q>"   # route one query through the brain
+python3 -m aibrain_australia chat        # interactive REPL
+python3 -m aibrain_australia recap       # show recent-session retrospective memory
 ```
 
 ## Only exception

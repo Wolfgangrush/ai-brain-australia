@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ailawfirm-australia"
+name = "aibrain-australia"
 version = "0.1.0"
 description = "Practice OS for Australian solo solicitors and barristers · forked from MemPalace · MIT"
 readme = "README.md"
@@ -31,13 +31,13 @@ dependencies = [
 ]
 
 [project.scripts]
-ailawfirm-australia = "ailawfirm_australia.cli:main"
+aibrain-australia = "aibrain_australia.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["ailawfirm_australia*"]
+include = ["aibrain_australia*"]
 
 [tool.setuptools.package-data]
-ailawfirm_australia = ["templates/*.md", "templates/*.toml"]
+aibrain_australia = ["templates/*.md", "templates/*.toml"]
 
 [tool.ruff]
 line-length = 100

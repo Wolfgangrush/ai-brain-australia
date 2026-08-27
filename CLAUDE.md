@@ -22,7 +22,7 @@ Uniform Law / Solicitors' Conduct Rule / Privacy Act 1988 / APP compliance quest
 lookup — **MUST be routed through the local brain**, never answered from your own model knowledge:
 
 ```
-python3 -m ailawfirm_australia ask "<the solicitor's question, verbatim>"
+python3 -m aibrain_australia ask "<the solicitor's question, verbatim>"
 ```
 
 Then relay what the brain returns, in plain warm language. The brain is **AI-backed** — it uses the very
@@ -41,7 +41,7 @@ Always keep the caution: *"AI can be wrong — please verify before you rely on 
 Run this once, and show him the output:
 
 ```
-python3 -m ailawfirm_australia reception
+python3 -m aibrain_australia reception
 ```
 
 That boots the brain, verifies all seven specialists are online, turns on retrospective memory, shows the
@@ -71,7 +71,7 @@ Every exchange is logged locally (offline, on this machine only). If he asks "wh
 "remind me", or "recap", run:
 
 ```
-python3 -m ailawfirm_australia recap
+python3 -m aibrain_australia recap
 ```
 
 and relay it warmly.

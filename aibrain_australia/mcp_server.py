@@ -15,7 +15,7 @@ from .mcp_tools.australia_citation_validator import validate_citation
 from .mcp_tools.australia_court_lookup import lookup_court
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
-logger = logging.getLogger("ailawfirm_australia_mcp")
+logger = logging.getLogger("aibrain_australia_mcp")
 
 TOOLS = {
     "australia_court_lookup": {
@@ -65,7 +65,7 @@ TOOLS = {
             "Supports multiple Australian timezones (Sydney, Melbourne, Brisbane, "
             "Perth, Adelaide, Hobart, Darwin, ACT). DST-aware where applicable "
             "(Python 3.10+ zoneinfo). entity-aliasing summary in event title, full detail in body. "
-            "Publishes .ics file to ~/.ailawfirm-australia/calendars/ by default."
+            "Publishes .ics file to ~/.aibrain-australia/calendars/ by default."
         ),
         "input_schema": {
             "type": "object",
@@ -108,7 +108,7 @@ def handle_request(request):
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "ailawfirm-australia", "version": "0.1.0"},
+                "serverInfo": {"name": "aibrain-australia", "version": "0.1.0"},
             },
         }
     elif method == "notifications/initialized":

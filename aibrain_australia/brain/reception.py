@@ -7,7 +7,7 @@ last-session recap. Does not enter an interactive loop.
 
 import importlib
 
-from ailawfirm_australia.brain import memory
+from aibrain_australia.brain import memory
 
 AGENTS = (
     "matter_agent",
@@ -39,7 +39,7 @@ def run_reception() -> int:
     online = 0
     for name in AGENTS:
         try:
-            mod = importlib.import_module(f"ailawfirm_australia.agents.{name}")
+            mod = importlib.import_module(f"aibrain_australia.agents.{name}")
             if not callable(getattr(mod, "handle", None)):
                 raise RuntimeError("handle() is not callable")
             online += 1
@@ -50,7 +50,7 @@ def run_reception() -> int:
     # 3. Router check
     router_ok = False
     try:
-        router = importlib.import_module("ailawfirm_australia.brain.router")
+        router = importlib.import_module("aibrain_australia.brain.router")
         if not callable(getattr(router, "think", None)):
             raise RuntimeError("think() is not callable")
         router_ok = True

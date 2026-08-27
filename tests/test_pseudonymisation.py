@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ailawfirm_australia.pseudonymisation import PseudonymisationGateway
+from aibrain_australia.pseudonymisation import PseudonymisationGateway
 
 
 def test_aadhaar_redacted():

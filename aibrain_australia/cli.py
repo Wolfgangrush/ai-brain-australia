@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from .connect_local import cmd_connect_local
 from .update import cmd_update, copy_claude_md_template
 
 
@@ -15,7 +16,7 @@ def cmd_init(args):
 
 
 def cmd_status(args):
-    print("  ailawfirm-australia · run `python -m ailawfirm_australia --help` for commands")
+    print("  aibrain-australia · run `python -m aibrain_australia --help` for commands")
 
 
 # ---------------------------------------------------------------------------
@@ -27,7 +28,7 @@ def cmd_status(args):
 
 def cmd_ask(args):
     """One-shot: classify → route → render a single query and print it."""
-    from ailawfirm_australia.brain.repl import run_ask
+    from aibrain_australia.brain.repl import run_ask
 
     query = " ".join(args.query) if isinstance(args.query, list) else str(args.query or "")
     return run_ask(query.strip())
@@ -35,21 +36,21 @@ def cmd_ask(args):
 
 def cmd_chat(args):
     """Interactive REPL — talk to the brain; each line routes to a specialist."""
-    from ailawfirm_australia.brain.repl import run_chat
+    from aibrain_australia.brain.repl import run_chat
 
     return run_chat()
 
 
 def cmd_reception(args):
     """Boot the brain — greet, verify all 7 specialists, memory, recap."""
-    from ailawfirm_australia.brain.reception import run_reception
+    from aibrain_australia.brain.reception import run_reception
 
     return run_reception()
 
 
 def cmd_recap(args):
     """Show the retrospective-memory recap of recent sessions."""
-    from ailawfirm_australia.brain.memory import recap
+    from aibrain_australia.brain.memory import recap
 
     print(recap(getattr(args, "n", 5)))
     return 0
@@ -74,6 +75,13 @@ def main():
     p_update.add_argument(
         "--quiet", "-q", action="store_true", help="suppress pip output (errors still print)"
     )
+
+    p_connect = sub.add_parser(
+        "connect-local",
+        help="One-command setup: install Ollama + download Qwen3 + write config (local-AI, zero cloud)",
+    )
+    p_connect.add_argument("--yes", "-y", action="store_true", help="skip confirmation prompts")
+    p_connect.add_argument("--model", help="override the recommended model (e.g. qwen3:7b)")
 
     # --- terminal-brain front door -----------------------------------------
     p_ask = sub.add_parser(
@@ -116,6 +124,7 @@ def main():
         "init": cmd_init,
         "status": cmd_status,
         "update": cmd_update,
+        "connect-local": cmd_connect_local,
         "ask": cmd_ask,
         "chat": cmd_chat,
         "reception": cmd_reception,

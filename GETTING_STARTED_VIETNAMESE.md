@@ -19,7 +19,7 @@ pip install -e .
 
 Xác minh:
 ```bash
-ailawfirm-australia --version
+aibrain-australia --version
 ```
 
 Bạn sẽ thấy biểu ngữ chào mừng đa ngôn ngữ (Anh · Trung · Việt · Ả Rập).
@@ -45,7 +45,7 @@ Công cụ được cấu hình mặc định cho AI cục bộ. Không cần t�
 ### Claude Code
 
 ```bash
-claude mcp add ailawfirm-australia -- python ~/ai-law-firm-australia/ailawfirm_australia/mcp_server.py
+claude mcp add aibrain-australia -- python ~/ai-law-firm-australia/aibrain_australia/mcp_server.py
 ```
 
 ### Cursor / các MCP client khác
@@ -53,9 +53,9 @@ claude mcp add ailawfirm-australia -- python ~/ai-law-firm-australia/ailawfirm_a
 ```json
 {
   "mcpServers": {
-    "ailawfirm-australia": {
+    "aibrain-australia": {
       "command": "python",
-      "args": ["~/ai-law-firm-australia/ailawfirm_australia/mcp_server.py"]
+      "args": ["~/ai-law-firm-australia/aibrain_australia/mcp_server.py"]
     }
   }
 }

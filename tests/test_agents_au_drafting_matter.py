@@ -4,13 +4,13 @@ Acceptance tests (TDD) — Australia drafting_agent + matter_agent (both were st
 drafting_agent: Australian pleading/interlocutory doc-type router (originating
 application, statement of claim, defence, notice of motion, affidavit, concise
 statement) pointing at draft-with-docx. matter_agent: local store under
-~/.ailawfirm_australia. NO foreign residue.
+~/.aibrain_australia. NO foreign residue.
 """
 
 import inspect
 import re
 
-from ailawfirm_australia.agents import drafting_agent, matter_agent
+from aibrain_australia.agents import drafting_agent, matter_agent
 
 FOREIGN_RESIDUE = re.compile(
     r"\b1963\b|CrPC|BNSS|\bSLP\b|\b482\b|\bwrit\b|indian-|ailawfirm[-_]india|"
@@ -63,7 +63,7 @@ class TestDraftingAustralia:
 class TestMatterAustralia:
     def test_store_path_is_australia(self):
         src = inspect.getsource(matter_agent)
-        assert ".ailawfirm_australia" in src
+        assert ".aibrain_australia" in src
         assert ".ailawfirm-india" not in src and ".ailawfirm_singapore" not in src
 
     def test_add_then_list_roundtrip(self, tmp_path, monkeypatch):

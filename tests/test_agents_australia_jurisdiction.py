@@ -9,7 +9,7 @@ NO foreign residue (India / Singapore / UK / USA).
 
 import re
 
-from ailawfirm_australia.agents import deadline_agent
+from aibrain_australia.agents import deadline_agent
 
 FOREIGN_RESIDUE = re.compile(
     r"\b1963\b|CrPC|BNSS|\bSLP\b|\b482\b|indian-|ailawfirm[-_]india|"

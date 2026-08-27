@@ -9,8 +9,8 @@ Locks two things that were broken:
 
 import json
 
-from ailawfirm_australia.brain import llm
-from ailawfirm_australia.pseudonymisation import PseudonymisationGateway
+from aibrain_australia.brain import llm
+from aibrain_australia.pseudonymisation import PseudonymisationGateway
 
 
 def test_context_anchored_client_name_is_masked():

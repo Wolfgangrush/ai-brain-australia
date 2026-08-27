@@ -33,7 +33,7 @@ def _invoke_agent(agent_name: str, payload: str) -> Dict[str, Any]:
     Returns a dict shaped like the agent's result, falling back to a
     structured error response when the agent can't be reached.
     """
-    full_module = f"ailawfirm_australia.agents.{agent_name}"
+    full_module = f"aibrain_australia.agents.{agent_name}"
     try:
         mod = importlib.import_module(full_module)
     except ImportError as exc:
@@ -132,7 +132,7 @@ def think(text: str) -> Dict[str, Any]:
     #    Never raises out of think(); a provider outage just means we return
     #    the structured engine result unchanged.
     try:
-        from ailawfirm_australia.brain import specialists
+        from aibrain_australia.brain import specialists
 
         grounding = response.get("result", {}) if isinstance(response, dict) else {}
         ai = specialists.answer(intent.value, text, grounding)

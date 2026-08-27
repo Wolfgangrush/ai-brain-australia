@@ -39,9 +39,9 @@ If either pass fails, display warning before proceeding.
 ### Step 2: System state check
 ```bash
 echo "Python: $(python3 --version 2>&1)"
-echo "Package: $(pip show ailawfirm_australia 2>&1 | head -3)"
-echo "Data dir: $(ls -la ~/.ailawfirm-australia/ 2>&1 | head -5)"
-echo "Config: $(cat ~/.ailawfirm-australia/config.json 2>&1 | head -10)"
+echo "Package: $(pip show aibrain_australia 2>&1 | head -3)"
+echo "Data dir: $(ls -la ~/.aibrain-australia/ 2>&1 | head -5)"
+echo "Config: $(cat ~/.aibrain-australia/config.json 2>&1 | head -10)"
 ```
 
 ### Step 3: Jurisdiction context
@@ -73,8 +73,8 @@ Display the Australia-specific legal framework:
 
 **System:**
 - Python: [version]
-- Package: ailawfirm_australia [version]
-- Data: ~/.ailawfirm-australia/ [status]
+- Package: aibrain_australia [version]
+- Data: ~/.aibrain-australia/ [status]
 
 **7 specialists online.**
 **High Court + Federal Court + FCFCOA + 8 Supreme Courts mapped.**

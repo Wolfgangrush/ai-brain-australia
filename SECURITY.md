@@ -61,7 +61,7 @@ The Essential Eight controls relevant to your use of this tool:
 | **Restrict administrative privileges** | Do not run this tool as Administrator/root. Audit your laptop's admin accounts. |
 | **Patch operating systems** | Keep macOS/Windows/Linux updated with security patches. |
 | **Multi-factor authentication** | Enable MFA on your cloud AI provider accounts (DeepSeek · Anthropic · Google). MFA protects your API keys from account takeover. |
-| **Regular backups** | Backup your `~/.ailawfirm-australia/` directory (config · calendar · matter data). |
+| **Regular backups** | Backup your `~/.aibrain-australia/` directory (config · calendar · matter data). |
 
 ## Past advisories
 

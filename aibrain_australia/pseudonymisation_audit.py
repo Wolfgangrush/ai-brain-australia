@@ -29,11 +29,11 @@ def write_audit(
 ) -> Optional[str]:
     """Append one PII-FREE audit record. Returns the log path, or ``None`` on any error.
 
-    ``config_dir`` is the firm's config directory (default ``~/.ailawfirm-usa``); the
+    ``config_dir`` is the firm's config directory (default ``~/.aibrain-australia``); the
     log lands in ``<config_dir>/audit/``.
     """
     try:
-        base = config_dir or os.path.expanduser("~/.ailawfirm-usa")
+        base = config_dir or os.path.expanduser("~/.aibrain-australia")
         audit_dir = os.path.join(base, "audit")
         os.makedirs(audit_dir, exist_ok=True)
         month = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m")

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-from ailawfirm_australia.brain import llm
+from aibrain_australia.brain import llm
 
 # ---------------------------------------------------------------------------
 # Specialist prompts

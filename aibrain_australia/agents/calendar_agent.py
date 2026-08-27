@@ -47,7 +47,7 @@ def create_calendar_event(
         end_time: ISO 8601 (YYYY-MM-DDTHH:MM)
         description: Full event description
         timezone: Australia/ timezone (default: Australia/Sydney)
-        output_path: .ics file path (default: ~/.ailawfirm-australia/calendars/<slug>.ics)
+        output_path: .ics file path (default: ~/.aibrain-australia/calendars/<slug>.ics)
     """
     from zoneinfo import ZoneInfo
 
@@ -71,7 +71,7 @@ def create_calendar_event(
 
     # Build ICS event
     cal = Calendar()
-    cal.add("prodid", "-//AI Brain Australia//ailawfirm-australia//EN")
+    cal.add("prodid", "-//AI Brain Australia//aibrain-australia//EN")
     cal.add("version", "2.0")
     cal.add("calscale", "GREGORIAN")
     cal.add("method", "PUBLISH")
@@ -82,7 +82,7 @@ def create_calendar_event(
     event.add("dtstart", dt_start)
     event.add("dtend", dt_end)
     event.add("dtstamp", datetime.now(tz=tz))
-    event.add("uid", f"{dt_start.isoformat()}-{hash(title)}@ailawfirm-australia")
+    event.add("uid", f"{dt_start.isoformat()}-{hash(title)}@aibrain-australia")
 
     if description:
         event.add("description", description)

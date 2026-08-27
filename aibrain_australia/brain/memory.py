@@ -1,5 +1,5 @@
 """
-ailawfirm_australia.brain.memory
+aibrain_australia.brain.memory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Retrospective session memory for the terminal brain (AI Law Brain).
@@ -9,7 +9,7 @@ recall across sessions ("what did we do last time?", "remind me…"). Local-only
 offline, no third-party dependencies, fail-soft on any IO / parse error.
 
 Store:
-    ~/.ailawfirm-australia/memory/sessions.jsonl   (append-only, one JSON per line)
+    ~/.aibrain-australia/memory/sessions.jsonl   (append-only, one JSON per line)
 
 Public API:
     log_interaction(query, response) -> None
@@ -33,7 +33,7 @@ from typing import Any, Dict, List, Optional
 # storage locations
 # --------------------------------------------------------------------------- #
 
-MEMORY_DIR: Path = Path(os.path.expanduser("~/.ailawfirm-australia/memory/"))
+MEMORY_DIR: Path = Path(os.path.expanduser("~/.aibrain-australia/memory/"))
 SESSIONS_FILE: Path = MEMORY_DIR / "sessions.jsonl"
 
 

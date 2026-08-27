@@ -1,8 +1,8 @@
 """Test brain layer — intent classifier, router."""
 
-from ailawfirm_australia.brain.classifier import classify
-from ailawfirm_australia.brain.intents import Intent
-from ailawfirm_australia.brain.router import process, route
+from aibrain_australia.brain.classifier import classify
+from aibrain_australia.brain.intents import Intent
+from aibrain_australia.brain.router import process, route
 
 
 class TestIntentEnum:

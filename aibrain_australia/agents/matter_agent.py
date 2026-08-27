@@ -1,6 +1,6 @@
 """Local matter store for Australian matters.
 
-Pure stdlib JSON store under ``~/.ailawfirm_australia/``. Supports a small
+Pure stdlib JSON store under ``~/.aibrain_australia/``. Supports a small
 set of natural-language commands. ``handle`` never raises.
 """
 
@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
-_STORE_PATH = Path(os.path.expanduser("~/.ailawfirm_australia/matters.json"))
+_STORE_PATH = Path(os.path.expanduser("~/.aibrain_australia/matters.json"))
 
 
 def _now_iso() -> str:

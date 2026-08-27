@@ -65,7 +65,7 @@ Alternative models if you have less storage:
 - `ollama pull mistral:7b` — 4 GB · good European model
 
 ### Connect to AI Brain Australia
-Open `~/.ailawfirm-australia/config.json` (Mac) or `C:\Users\YourName\.ailawfirm-australia\config.json` (Windows) and add:
+Open `~/.aibrain-australia/config.json` (Mac) or `C:\Users\YourName\.aibrain-australia\config.json` (Windows) and add:
 
 ```json
 {
@@ -75,7 +75,7 @@ Open `~/.ailawfirm-australia/config.json` (Mac) or `C:\Users\YourName\.ailawfirm
 }
 ```
 
-Restart `ailawfirm-australia`. It now uses local Ollama. **No queries leave your laptop.**
+Restart `aibrain-australia`. It now uses local Ollama. **No queries leave your laptop.**
 
 ### Tradeoffs (honest)
 - Slower than cloud APIs (maybe 2-5x slower depending on your laptop)
@@ -120,7 +120,7 @@ DeepSeek operates servers in **China**. Under APP 8 of the Privacy Act 1988, if 
 
 ### Connect to AI Brain Australia
 
-Add to `~/.ailawfirm-australia/config.json`:
+Add to `~/.aibrain-australia/config.json`:
 
 ```json
 {
@@ -226,7 +226,7 @@ Per Google AI Studio terms: **paid API tier (Gemini API with billing) does NOT u
 **Use a hybrid:**
 - **Local Ollama (Option A)** for everything involving actual client matter data + **mandatory for any health-related data**
 - **DeepSeek API with opt-out (Option B)** for drafting templates, study, generic writing
-- Switch by editing one line in `~/.ailawfirm-australia/config.json`
+- Switch by editing one line in `~/.aibrain-australia/config.json`
 
 **Decision rule:** if the query mentions a real client name, real facts, or anything that could be construed as subject to legal professional privilege → use Ollama. For health-related personal information, Ollama is the ONLY lawful option (Section 77).
 

@@ -19,7 +19,7 @@ pip install -e .
 
 تحقق:
 ```bash
-ailawfirm-australia --version
+aibrain-australia --version
 ```
 
 سترى شعار الترحيب متعدد اللغات (الإنجليزية · الصينية · الفيتنامية · العربية).
@@ -45,7 +45,7 @@ ollama pull qwen3:14b
 ### Claude Code
 
 ```bash
-claude mcp add ailawfirm-australia -- python ~/ai-law-firm-australia/ailawfirm_australia/mcp_server.py
+claude mcp add aibrain-australia -- python ~/ai-law-firm-australia/aibrain_australia/mcp_server.py
 ```
 
 ### Cursor / عملاء MCP الآخرين
@@ -53,9 +53,9 @@ claude mcp add ailawfirm-australia -- python ~/ai-law-firm-australia/ailawfirm_a
 ```json
 {
   "mcpServers": {
-    "ailawfirm-australia": {
+    "aibrain-australia": {
       "command": "python",
-      "args": ["~/ai-law-firm-australia/ailawfirm_australia/mcp_server.py"]
+      "args": ["~/ai-law-firm-australia/aibrain_australia/mcp_server.py"]
     }
   }
 }

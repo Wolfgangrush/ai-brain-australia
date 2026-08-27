@@ -111,7 +111,7 @@ pip install git+https://github.com/Wolfgangrush/ai-brain-australia.git
 ### Step 3 — Connect an AI brain (ONE COMMAND)
 
 ```bash
-ailawfirm-australia connect-local
+aibrain-australia connect-local
 ```
 
 This single command:
@@ -145,17 +145,17 @@ Three honest model options — see [MODEL_SETUP.md](MODEL_SETUP.md):
 
 **▶ Quickstart — the commands that now work:**
 ```bash
-python3 -m ailawfirm_australia reception                 # turn it on: greeting + systems check + memory
-python3 -m ailawfirm_australia ask "validate a case citation"
-python3 -m ailawfirm_australia ask "which court has jurisdiction over my matter"
-python3 -m ailawfirm_australia chat                      # interactive — type anything, it routes for you
-python3 -m ailawfirm_australia recap                     # what you did last time
+python3 -m aibrain_australia reception                 # turn it on: greeting + systems check + memory
+python3 -m aibrain_australia ask "validate a case citation"
+python3 -m aibrain_australia ask "which court has jurisdiction over my matter"
+python3 -m aibrain_australia chat                      # interactive — type anything, it routes for you
+python3 -m aibrain_australia recap                     # what you did last time
 ```
 Inside a host CLI (Claude / GLM / Codex) opened in this folder, just say **"turn it on"** — the receptionist greets you, Solicitor, and routes everything through the brain.
 
 
 ```bash
-ailawfirm-australia
+aibrain-australia
 ```
 
 Sample commands:
@@ -175,11 +175,11 @@ Sample commands:
 
 **Architecture — three pieces decide your privacy posture:**
 
-**(1) Local-only state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.ailawfirm_australia/`. Never uploaded by the tool. Never synced to a third-party cloud by the tool. No telemetry. No "anonymous usage statistics." The publisher operates zero infrastructure and cannot access this folder. Verifiable via `grep -ri "telemetry\|analytics\|requests.post\|urlopen" ailawfirm_australia/` — should return only user-initiated cloud-LLM calls.
+**(1) Local-only state.** Your matters, drafts, audit logs, calendar entries, and configuration live in `~/.aibrain_australia/`. Never uploaded by the tool. Never synced to a third-party cloud by the tool. No telemetry. No "anonymous usage statistics." The publisher operates zero infrastructure and cannot access this folder. Verifiable via `grep -ri "telemetry\|analytics\|requests.post\|urlopen" aibrain_australia/` — should return only user-initiated cloud-LLM calls.
 
 **(2) LLM backend — you choose.** The default `connect-local` command configures Ollama + Qwen3 to run the language model on your laptop (truly nothing leaves). If you opt into a cloud-LLM tier (DeepSeek / Claude / Gemini) for quality reasons, see the tier table above for cost + privacy trade-offs.
 
-**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.ailawfirm_australia/config.json`, the internalised `PseudonymisationGateway` (source: `ailawfirm_australia/pseudonymisation.py`) automatically substitutes real names, government IDs (TFN · Medicare · ABN · ACN · BSB · Aadhaar for Indian-diaspora matters), contact identifiers (phone · email), and case references (HCA · FCA · FCAFC · state Supreme Court numbers) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
+**(3) Pseudonymisation Gateway — always-on for cloud mode.** When you configure a cloud-LLM provider in `~/.aibrain_australia/config.json`, the internalised `PseudonymisationGateway` (source: `aibrain_australia/pseudonymisation.py`) automatically substitutes real names, government IDs (TFN · Medicare · ABN · ACN · BSB · Aadhaar for Indian-diaspora matters), contact identifiers (phone · email), and case references (HCA · FCA · FCAFC · state Supreme Court numbers) with deterministic placeholders BEFORE the prompt leaves your machine. The placeholder ↔ original map lives in memory only (never written to disk; destroyed when the gateway goes out of scope). Cloud vendors see only the abstract structure of the matter; the user sees real values restored in the response.
 
 **⚠️ Section 77 My Health Records hard exception.** Section 77 of the *My Health Records Act 2012* (Cth) prohibits the offshore handling of MHR data — the prohibition is on the act of transmission itself, NOT on what is transmitted. **Gateway sanitisation does not cure this prohibition** because the pseudonymised payload is still being handled offshore by the cloud-LLM vendor. For any matter that touches actual MHR identifiers, the only compliant tier is Local Ollama. The Compliance Officer agent flags this automatically when it detects Section 77 keywords in your matter context.
 
@@ -224,7 +224,7 @@ If your matter is:
 - **APP special-category data / health / criminal record / political opinion** → Stay in `connect-local` (Ollama + Qwen3) mode. Do not opt into any cloud-LLM tier for these matters; do not use free-tier Gemini.
 - **State secrets / classified material / under-seal court orders** → Stay in `connect-local` (Ollama + Qwen3) mode. For physically air-gapped networks where the pip-install / model-download / auto-update paths are also prohibited, await the v0.3+ signed offline-install bundle below.
 
-The firm's audit log captures every API call (timestamp, agent, prompt-summary, output-summary) at `~/.ailawfirm_australia/audit_logs/`. Logs never leave your machine. They are your professional-conduct compliance trail.
+The firm's audit log captures every API call (timestamp, agent, prompt-summary, output-summary) at `~/.aibrain_australia/audit_logs/`. Logs never leave your machine. They are your professional-conduct compliance trail.
 
 ### v0.3+ roadmap
 
@@ -247,8 +247,8 @@ Tracked at: [drafting-agents-core issues](https://github.com/Wolfgangrush/drafti
 ## 📁 Where your data lives
 
 ```
-~/.ailawfirm-australia/              ← Mac/Linux
-C:\Users\YourName\.ailawfirm-australia\  ← Windows
+~/.aibrain-australia/              ← Mac/Linux
+C:\Users\YourName\.aibrain-australia\  ← Windows
 ├── palace/                          ← all matter/client/citation memory (ChromaDB)
 ├── config.json                      ← your settings (AI provider · state · timezone · prefs)
 ├── calendars/                       ← generated .ics feeds for iPhone/Outlook subscribe
@@ -266,10 +266,10 @@ When a new version of AI Brain — Australia is published, you pull it in with *
 ### Path 1 — Plain terminal
 
 ```
-ailawfirm-australia update
+aibrain-australia update
 ```
 
-Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-australia.git`. After it finishes, restart any open `ailawfirm-australia` session so the new skills + prompts load.
+Under the hood this runs `pip install --upgrade git+https://github.com/Wolfgangrush/ai-brain-australia.git`. After it finishes, restart any open `aibrain-australia` session so the new skills + prompts load.
 
 ### Path 2 — Inside Claude Code
 
@@ -289,7 +289,7 @@ Type:
 /update
 ```
 
-Same outcome — Gemini calls `ailawfirm-australia update` for you.
+Same outcome — Gemini calls `aibrain-australia update` for you.
 
 ### When to update
 
@@ -301,7 +301,7 @@ Same outcome — Gemini calls `ailawfirm-australia update` for you.
 
 - Your matter folders (`~/Desktop/<your-firm>/<matter>/...`)
 - Your project-root `CLAUDE.md` (your customisations always win)
-- Your `~/.ailawfirm-australia/` config + palace data
+- Your `~/.aibrain-australia/` config + palace data
 - Your chosen AI model setup (Ollama · DeepSeek · Claude · Gemini)
 
 Only the firm's installed Python code, skills, and template files refresh. Your practice is unaffected.
@@ -311,7 +311,7 @@ Only the firm's installed Python code, skills, and template files refresh. Your 
 If a new version updates the template `CLAUDE.md` (the firm's standing rules), your project-root `CLAUDE.md` is preserved because your customisations always win. To see what changed in the template after an update:
 
 ```
-diff CLAUDE.md "$(python3 -c 'import ailawfirm_australia, os; print(os.path.join(os.path.dirname(ailawfirm_australia.__file__), "templates/CLAUDE.md"))')"
+diff CLAUDE.md "$(python3 -c 'import aibrain_australia, os; print(os.path.join(os.path.dirname(aibrain_australia.__file__), "templates/CLAUDE.md"))')"
 ```
 
 Review the diff and merge what you want into your own `CLAUDE.md`.
@@ -327,7 +327,7 @@ Review the diff and merge what you want into your own `CLAUDE.md`.
 - **v0.1.0** *(shipped)* — bootstrap: architecture, brain layer with 10-intent classifier, 7 specialist agents (4 live · 3 stubs), 3 working MCP tools (court · citation · calendar), 4-language onboarding (English · Mandarin · Vietnamese · Arabic), connect-local one-command CLI, LEGAL_EXPOSURE_PLAYBOOK v0.1 compliance, ART (post-Oct 2024) + Tranche 2 AML + Section 77 + APP 8 + Dayal [2024] FedCFamC2F 1166 compliance flags baked in
 - **v0.2 — knowledge layer** *(shipped 2026-05-28)* — **79 drafting templates** in `_drafting_data/` covering the full litigation + commercial + tribunal backbone for Australian solo practice: (a) 9 contracts; (b) 5 pleadings + 5 motions + affidavits/statutory declarations; (c) court forms (Federal commencement · ART application) · pre-action + consent orders · costs · subpoenas; (d) **full 13-category litigation backbone (46 new templates)** — appeals (FCAFC · HCA special leave · grounds · submissions · Appeal Book), injunctions (without-notice · Mareva GPN-FRZG · Anton Piller GPN-SRCH · undertaking · interlocutory skeleton), disclosure (FCR Part 20 · privilege log Esso doctrine · subpoena + non-party discovery), expert evidence (FCR Part 23 · joint conference · SJE · concurrent evidence), default judgment + Evans v Bartlam set aside, enforcement (Writ · garnishee · charging order · EJD · bankruptcy), skeleton arguments (trial · interlocutory · CMC), counsel briefing (brief · advice on merits), judicial review (ADJR Act Form 56 · grounds map), trial documentation (Court Book · chronology · List of Authorities AGLC4 · written closing), ADR (mediation · settlement deed · WP/Calderbank/FCR Part 25), insolvency (Corporations Act winding-up · VA · DOCA), tribunals (FWC unfair dismissal · state CATs · ART · FCFCOA family law). All templates cite Federal Court Practice Notes + AGLC4 throughout.
 - **v0.2 — statute knowledge layer** *(shipped 2026-05-28)* — **13 Tier-1 statute digests** in `_statute_corpus/` — ACL (Competition and Consumer Act) · Corporations Act 2001 · Fair Work Act 2009 · Family Law Act 1975 · Privacy Act 1988 + APP · Federal Court of Australia Act 1976 · Evidence Act (Cth + NSW) · LPUL (Legal Profession Uniform Law) · Australian Contract Law (common-law digest) · Bankruptcy Act 1966 · Migration Act 1958 · AML/CTF Act 2006 + 2024 Amendment · PPS Act 2009. Plus 39 research files in `_research/` traced via PROVENANCE headers.
-- **v0.1.1 — Pseudonymisation Gateway** *(shipped 2026-05-29)* — internalised at `ailawfirm_australia/pseudonymisation.py`; sanitises PII before any cloud-LLM call. Standalone source at [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway).
+- **v0.1.1 — Pseudonymisation Gateway** *(shipped 2026-05-29)* — internalised at `aibrain_australia/pseudonymisation.py`; sanitises PII before any cloud-LLM call. Standalone source at [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway).
 - **v0.2 — frontend / UX layer** *(in progress)* — remaining Tier-2 statute depth (Solicitors' Conduct Rules · My Health Records Act) · Tranche 2 AML reporting helper · matter dashboard
 - **v0.3** *(following milestone)* — **ILP firm mode** for Incorporated Legal Practices · Legal Practitioner Director compliance · multi-lawyer · conflict-check · trust-account compliance · Essential Eight cybersecurity assessment tool
 - **v0.4+** — AustLII / Federal Register / state-specific case-law direct lookup · Apple EventKit native · CalDAV bidirectional sync · per-state procedural depth (NSW · VIC · QLD · WA · SA · TAS · ACT · NT) · ART case-management workflow · Native Title forms · admiralty · construction Security of Payment Acts · IP licensing

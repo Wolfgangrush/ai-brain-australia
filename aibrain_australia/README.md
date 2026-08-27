@@ -1,4 +1,4 @@
-# ailawfirm_australia/ — core package
+# aibrain_australia/ — core package
 
 The Python package that powers **AI Brain — Australia**.
 
@@ -8,7 +8,7 @@ For the product overview, install guide, and the authoritative agent / MCP-tool 
 
 This package follows the standard AI Brain — Australia shape: a CLI entry point, a configuration loader, a set of specialist agents under `agents/`, an MCP server exposing the tools described in the top-level README, and a forked memory/retrieval layer.
 
-Run `ls ailawfirm_australia/` for the authoritative, current module set — the package is the source of truth, not this file.
+Run `ls aibrain_australia/` for the authoritative, current module set — the package is the source of truth, not this file.
 
 ## Credit
 

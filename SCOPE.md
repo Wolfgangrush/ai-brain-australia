@@ -3,7 +3,7 @@
 ## IN SCOPE (this build)
 
 - Fork from MemPalace 3.0.0 (MIT-licensed scaffold)
-- Package renamed to `ailawfirm_australia`
+- Package renamed to `aibrain_australia`
 - pyproject.toml v0.1.0 with Australia Solo metadata
 - README + DISCLAIMER + NO_PII_NO_DATA + SECURITY + MODEL_SETUP (Step 2.6 playbook-compliant)
 - SCOPE.md (this file)
@@ -60,8 +60,8 @@
 - **Brain:** Rule-based + keyword classifier (no LLM dependency in v0.1). LLM gateway planned for v0.2.
 - **Calendar:** ICS-only (RFC 5545 compliant). No Google Calendar API. No CalDAV. Apple EventKit native deferred to v0.2 (macOS only).
 - **MCP:** 3 tools wired via JSON-RPC stdio transport. Claude Code / Cursor / any MCP-compatible client.
-- **Config:** `~/.ailawfirm-australia/config.json`. Env-var overrides supported. Cloud mode gated behind `cloud_warning_acknowledged` flag.
-- **Storage:** ChromaDB (palace memory) + SQLite. All local under `~/.ailawfirm-australia/`.
+- **Config:** `~/.aibrain-australia/config.json`. Env-var overrides supported. Cloud mode gated behind `cloud_warning_acknowledged` flag.
+- **Storage:** ChromaDB (palace memory) + SQLite. All local under `~/.aibrain-australia/`.
 
 ## Compliance
 

@@ -20,7 +20,7 @@ NEVER written to disk. Cloud vendor NEVER sees a real name, Aadhaar, PAN,
 GSTIN, phone, email, case number, or specific date.
 
 Usage:
-    from ailawfirm_australia.pseudonymisation import PseudonymisationGateway
+    from aibrain_australia.pseudonymisation import PseudonymisationGateway
 
     gw = PseudonymisationGateway()
     sanitized, token_map = gw.sanitize("Mr. John Smith filed a Federal Court writ...")
