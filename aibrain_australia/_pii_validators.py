@@ -114,3 +114,44 @@ def itin_validate(s: str) -> bool:
         return False
     group = int(digits[3:5])
     return 70 <= group <= 88 or 90 <= group <= 92 or 94 <= group <= 99
+
+
+_TFN_WEIGHTS = (1, 4, 3, 7, 5, 8, 6, 9, 10)
+_ABN_WEIGHTS = (10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19)
+_MEDICARE_WEIGHTS = (1, 3, 7, 9, 1, 3, 7, 9)
+_ACN_WEIGHTS = (8, 7, 6, 5, 4, 3, 2, 1)
+
+
+def tfn_validate(s: str) -> bool:
+    """Australian 9-digit TFN: ATO weighted mod-11 check."""
+    digits = re.sub(r"\D", "", s)
+    if len(digits) != 9 or set(digits) == {"0"}:
+        return False
+    return sum(int(d) * w for d, w in zip(digits, _TFN_WEIGHTS)) % 11 == 0
+
+
+def abn_validate(s: str) -> bool:
+    """Australian 11-digit ABN: subtract 1 from first digit, weighted mod-89 check."""
+    digits = re.sub(r"\D", "", s)
+    if len(digits) != 11 or digits[0] == "0":
+        return False
+    adjusted = [int(digits[0]) - 1, *(int(d) for d in digits[1:])]
+    return sum(d * w for d, w in zip(adjusted, _ABN_WEIGHTS)) % 89 == 0
+
+
+def medicare_validate(s: str) -> bool:
+    """Australian 10-digit Medicare card number: prefix 2-6, weighted mod-10 check digit, issue 1-9."""
+    digits = re.sub(r"\D", "", s)
+    if len(digits) != 10 or digits[0] not in "23456" or digits[9] == "0":
+        return False
+    check = sum(int(d) * w for d, w in zip(digits[:8], _MEDICARE_WEIGHTS)) % 10
+    return check == int(digits[8])
+
+
+def acn_validate(s: str) -> bool:
+    """Australian 9-digit ACN: ASIC weighted mod-10 complement check."""
+    digits = re.sub(r"\D", "", s)
+    if len(digits) != 9 or set(digits) == {"0"}:
+        return False
+    remainder = sum(int(d) * w for d, w in zip(digits[:8], _ACN_WEIGHTS)) % 10
+    return (10 - remainder) % 10 == int(digits[8])

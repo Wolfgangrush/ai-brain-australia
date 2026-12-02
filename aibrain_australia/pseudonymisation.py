@@ -38,7 +38,11 @@ from dataclasses import dataclass, field
 
 from ._pii_validators import (
     aadhaar_validate,
+    abn_validate,
+    acn_validate,
     gstin_validate,
+    medicare_validate,
+    tfn_validate,
 )
 
 
@@ -119,15 +123,19 @@ BH_VEHICLE_RE = re.compile(r"\b\d{2}[\s-]?BH[\s-]?\d{4}[\s-]?[A-Z]{1,2}\b")
 
 # TFN (Tax File Number): 9 digits, often space-grouped XXX XXX XXX
 TFN_RE = re.compile(r"\bTFN[\s:]+\d{3}\s?\d{3}\s?\d{3}\b", re.IGNORECASE)
+TFN_BARE_RE = re.compile(r"(?<!\d-)\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b(?!-\d)")
 
 # Medicare: 10 digits, structured XXXX XXXXX X
 MEDICARE_RE = re.compile(r"\bMedicare[\s:#]*\d{4}\s?\d{5}\s?\d\b", re.IGNORECASE)
+MEDICARE_BARE_RE = re.compile(r"(?<!\d-)\b[2-6]\d{3}[\s-]?\d{5}[\s-]?\d\b(?!-\d)")
 
 # ABN (Australian Business Number): 11 digits, often grouped XX XXX XXX XXX
 ABN_RE = re.compile(r"\bABN[\s:]+\d{2}\s?\d{3}\s?\d{3}\s?\d{3}\b", re.IGNORECASE)
+ABN_BARE_RE = re.compile(r"(?<!\d-)\b[1-9]\d[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{3}\b(?!-\d)")
 
 # ACN (Australian Company Number): 9 digits, often grouped XXX XXX XXX
 ACN_RE = re.compile(r"\bACN[\s:]+\d{3}\s?\d{3}\s?\d{3}\b", re.IGNORECASE)
+ACN_BARE_RE = re.compile(r"(?<!\d-)\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b(?!-\d)")
 
 # Australian phone: +61 prefix REQUIRED or 0-prefix mobile/landline format
 # (no bare-digit match — avoids clobbering AADHAAR/general number sequences)
@@ -344,6 +352,10 @@ class PseudonymisationGateway:
             (ACN_RE, "ACN"),
             (AU_BSB_RE, "AU_BSB"),
             (AU_CASE_RE, "AU_CASE"),
+            (ABN_BARE_RE, "ABN", abn_validate),
+            (MEDICARE_BARE_RE, "MEDICARE", medicare_validate),
+            (TFN_BARE_RE, "TFN", tfn_validate),
+            (ACN_BARE_RE, "ACN", acn_validate),
             (AU_PHONE_RE, "AU_PHONE"),
             (AUD_AMOUNT_RE, "AUD_AMOUNT"),
             # Indian diaspora coverage (legitimate for South Asian diaspora client matters)

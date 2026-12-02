@@ -9,7 +9,7 @@ answer in a particular matter.
 from __future__ import annotations
 
 import re
-from datetime import date, timedelta
+from datetime import date
 from typing import Optional
 
 LIMITATION_NOTE = (
@@ -166,11 +166,19 @@ def _extract_date(text: str) -> Optional[date]:
     return min(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
+def _add_years(start: date, years: int) -> date:
+    """Add exact calendar years, clamping Feb 29 to Feb 28 in non-leap years."""
+    try:
+        return start.replace(year=start.year + years)
+    except ValueError:
+        return date(start.year + years, 2, 28)
+
+
 def _result(payload: str) -> dict:
     text = (payload or "").strip()
     category, period, article, years = _classify(text)
     start = _extract_date(text)
-    deadline = start + timedelta(days=years * 365) if start else None
+    deadline = _add_years(start, years) if start else None
 
     return {
         "agent": "deadline_agent",

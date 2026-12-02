@@ -3,7 +3,7 @@
 PROVENANCE: CITED:18-life-of-solo-advocate-typical-day.md (hearing/mention workflow)
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from ..config import DEFAULT_CALENDAR_DIR
@@ -189,7 +189,15 @@ def handle(payload: str) -> dict:
     iso = re.findall(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", text)
     if iso:
         start_hint = iso[0]
-        end_hint = iso[1] if len(iso) > 1 else iso[0]
+        if len(iso) > 1:
+            end_hint = iso[1]
+        else:
+            try:
+                end_hint = (datetime.fromisoformat(start_hint) + timedelta(hours=1)).strftime(
+                    "%Y-%m-%dT%H:%M"
+                )
+            except ValueError:
+                end_hint = start_hint
 
     event_result = create_calendar_event(
         title=title_hint,

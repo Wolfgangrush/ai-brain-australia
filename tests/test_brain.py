@@ -3,6 +3,7 @@
 from aibrain_australia.brain.classifier import classify
 from aibrain_australia.brain.intents import Intent
 from aibrain_australia.brain.router import process, route
+from aibrain_australia.brain.specialists import SPECIALIST_PROMPTS
 
 
 class TestIntentEnum:
@@ -78,3 +79,9 @@ class TestRouter:
         result = process("validate [2024] FCAFC 100")
         assert result["intent"] == "citation_lookup"
         assert result["agent"] == "citation_agent"
+
+
+def test_deadline_specialist_uses_limitation_act_2005_wa():
+    prompt = SPECIALIST_PROMPTS["deadline_check"]
+    assert "Limitation Act 2005 (WA)" in prompt
+    assert "1974 (WA)" not in prompt

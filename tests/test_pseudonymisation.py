@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from aibrain_australia._pii_validators import (
+    abn_validate,
+    acn_validate,
+    medicare_validate,
+    tfn_validate,
+)
 from aibrain_australia.pseudonymisation import PseudonymisationGateway
 
 
@@ -124,3 +130,67 @@ def test_no_collateral_damage_on_legal_terms():
     assert "[PERSON_" not in clean
     assert "CPC" in clean
     assert "IPC" in clean
+
+
+def test_bare_tfn_redacted_and_flagged():
+    gw = PseudonymisationGateway()
+    clean, _ = gw.sanitize("Client number is 123 456 782 and unspaced 123456782.")
+    assert "123 456 782" not in clean
+    assert "123456782" not in clean
+    assert "[TFN_1]" in clean
+    safe, detected = gw.is_safe_for_cloud("123 456 782")
+    assert safe is False
+    assert "TFN" in detected
+
+
+def test_bare_abn_redacted_and_flagged():
+    gw = PseudonymisationGateway()
+    clean, _ = gw.sanitize("Entity 51 824 753 556 invoiced today.")
+    assert "51 824 753 556" not in clean
+    assert "[ABN_1]" in clean
+    safe, detected = gw.is_safe_for_cloud("51 824 753 556")
+    assert safe is False
+    assert "ABN" in detected
+
+
+def test_bare_medicare_redacted_and_flagged():
+    gw = PseudonymisationGateway()
+    clean, _ = gw.sanitize("Card 2123 45670 1 presented at clinic.")
+    assert "2123 45670 1" not in clean
+    assert "[MEDICARE_1]" in clean
+    safe, detected = gw.is_safe_for_cloud("2123 45670 1")
+    assert safe is False
+    assert "MEDICARE" in detected
+
+
+def test_bare_acn_redacted_and_flagged():
+    gw = PseudonymisationGateway()
+    clean, _ = gw.sanitize("Company 051 775 556 registered in Victoria.")
+    assert "051 775 556" not in clean
+    assert "[ACN_1]" in clean
+    safe, detected = gw.is_safe_for_cloud("051 775 556")
+    assert safe is False
+    assert "ACN" in detected
+
+
+def test_invalid_bare_australian_numbers_not_falsely_redacted():
+    gw = PseudonymisationGateway()
+    text = "Ref 123 456 789 and 51 824 753 550 and 000 000 000."
+    clean, _ = gw.sanitize(text)
+    assert clean == text
+    safe, detected = gw.is_safe_for_cloud(text)
+    assert safe is True
+    assert detected == []
+
+
+def test_australian_checksum_validators():
+    assert tfn_validate("123 456 782") is True
+    assert tfn_validate("123456789") is False
+    assert tfn_validate("000000000") is False
+    assert abn_validate("51 824 753 556") is True
+    assert abn_validate("51 824 753 550") is False
+    assert medicare_validate("2123 45670 1") is True
+    assert medicare_validate("2123 45679 1") is False
+    assert acn_validate("051 775 556") is True
+    assert acn_validate("051 775 550") is False
+    assert acn_validate("000000000") is False

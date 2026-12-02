@@ -10,7 +10,7 @@ import re
 # AGLC4 medium-neutral citation: [YEAR] COURT NNN
 # PROVENANCE: CITED:13-citation-format-primary.md
 MEDIUM_NEUTRAL_PATTERN = re.compile(
-    r"^\[(?P<year>\d{4})\]\s*(?P<court>[A-Za-z]+(?:\s+[A-Za-z]+)*)\s*(?P<number>\d+)$"
+    r"^\[(?P<year>\d{4})\]\s*(?P<court>[A-Za-z](?:[A-Za-z0-9]*[A-Za-z])?(?:\s+[A-Za-z](?:[A-Za-z0-9]*[A-Za-z])?)*)\s*(?P<number>\d+)$"
 )
 
 # AGLC4 reported citation: (YEAR) VOL REPORTER PAGE
@@ -50,17 +50,29 @@ RECOGNISED_COURTS = [
     "FCAFC",
     "FCA",
     "FCFCOA",
+    "FedCFamC1F",
+    "FedCFamC1A",
+    "FedCFamC1G",
+    "FedCFamC2F",
+    "FedCFamC2G",
     "FCCA",
+    "ART",
+    "AATA",
+    "FWC",
     "NSWCA",
     "NSWSC",
     "NSWCCA",
     "NSWDC",
+    "NCAT",
     "VSCA",
     "VSC",
+    "VCAT",
     "QCA",
     "QSC",
+    "QCAT",
     "WACA",
     "WASC",
+    "SAT",
     "SACA",
     "SASC",
     "TASCA",
@@ -70,6 +82,8 @@ RECOGNISED_COURTS = [
     "NTCA",
     "NTSC",
 ]
+
+_COURTS_BY_UPPER = {code.upper(): code for code in RECOGNISED_COURTS}
 
 
 def validate_citation(citation: str) -> dict:
@@ -109,9 +123,10 @@ def validate_citation(citation: str) -> dict:
             "number": number,
         }
 
-        if court.upper() in RECOGNISED_COURTS:
+        canonical_court = _COURTS_BY_UPPER.get(court.upper())
+        if canonical_court is not None:
             result["valid"] = True
-            result["canonical"] = f"[{year}] {court.upper()} {number}"
+            result["canonical"] = f"[{year}] {canonical_court} {number}"
         else:
             result["errors"].append(
                 f"Court identifier '{court}' not recognised. Known: {', '.join(RECOGNISED_COURTS)}"
@@ -168,18 +183,21 @@ def validate_citation(citation: str) -> dict:
 
     # Try party-name format: Party v Party [YYYY] COURT NNN or Party v Party [YYYY] RPTR PAGE
     # Simpler: just try to extract year/court from text containing square brackets
-    bracket_extract = re.search(r"\[(\d{4})\]\s*([A-Za-z\.\s]+)\s*(\d+)", citation)
+    bracket_extract = re.search(
+        r"\[(\d{4})\]\s*([A-Za-z](?:[A-Za-z0-9\.\s]*[A-Za-z\.])?)\s*(\d+)", citation
+    )
     if bracket_extract:
         year = int(bracket_extract.group(1))
         identifier = bracket_extract.group(2).strip()
         number = int(bracket_extract.group(3))
 
         # Determine if it's a court or reporter
-        if identifier.upper() in RECOGNISED_COURTS:
+        canonical_court = _COURTS_BY_UPPER.get(identifier.upper())
+        if canonical_court is not None:
             result["type"] = "medium-neutral"
-            result["components"] = {"year": year, "court": identifier, "number": number}
+            result["components"] = {"year": year, "court": canonical_court, "number": number}
             result["valid"] = True
-            result["canonical"] = f"[{year}] {identifier.upper()} {number}"
+            result["canonical"] = f"[{year}] {canonical_court} {number}"
             return result
         else:
             result["type"] = "reported-bracket"
@@ -216,9 +234,9 @@ def handle(payload: str) -> dict:
         }
 
     # Prefer medium-neutral or reported brackets; fall back to the first bracket cluster.
-    candidates = re.findall(r"\[[0-9]{4}\]\s*[A-Za-z][A-Za-z\.\s]*?\s*\d+", text) + re.findall(
-        r"\([0-9]{4}\)\s*\d+\s*[A-Za-z\.\s]+?\s*\d+", text
-    )
+    candidates = re.findall(
+        r"\[[0-9]{4}\]\s*[A-Za-z](?:[A-Za-z0-9\.\s]*?[A-Za-z\.])?\s+\d+", text
+    ) + re.findall(r"\([0-9]{4}\)\s*\d+\s*[A-Za-z\.\s]+?\s*\d+", text)
     citation = candidates[0].strip() if candidates else text
     validation = validate_citation(citation)
     return {

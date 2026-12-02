@@ -26,6 +26,7 @@ INVARIANTS THAT MAY NOT BE BROKEN
 """
 
 import json
+import urllib.error
 
 import pytest
 
@@ -205,3 +206,35 @@ def test_no_provider_silently_defaults_to_a_mismatched_model(monkeypatch):
 
     model = sent["body"].get("model", "")
     assert "glm" not in model.lower(), f"anthropic provider sent model={model!r}"
+
+
+def test_gemini_passes_key_in_header_and_not_in_url_or_error(monkeypatch):
+    """Gemini API key must be sent via x-goog-api-key header, never leaked in URL/LLMError."""
+    _clear_keys(monkeypatch)
+    secret = "secret-gemini-key-xyz"
+    monkeypatch.setenv("GEMINI_API_KEY", secret)
+    _select(monkeypatch, "gemini")
+
+    sent = {}
+
+    def _fake_urlopen(req, timeout=None):
+        sent["url"] = req.full_url
+        sent["headers"] = {k.lower(): v for k, v in req.headers.items()}
+        return _FakeResp(_reply_body("gemini"))
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", _fake_urlopen)
+    llm.complete("sys", "hello", max_tokens=16, timeout=5)
+
+    assert "?key=" not in sent["url"]
+    assert secret not in sent["url"]
+    assert sent["headers"].get("x-goog-api-key") == secret
+
+    def _failing_urlopen(req, timeout=None):
+        raise urllib.error.URLError("connection timed out")
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", _failing_urlopen)
+    with pytest.raises(llm.LLMError) as exc_info:
+        llm.complete("sys", "hello", max_tokens=16, timeout=5)
+
+    assert secret not in str(exc_info.value)
+    assert "?key=" not in str(exc_info.value)

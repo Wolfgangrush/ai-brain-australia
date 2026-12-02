@@ -23,8 +23,8 @@ from aibrain_australia.brain import llm
 # ---------------------------------------------------------------------------
 # Every prompt is for a Solicitor practising under Australian law — the
 # Legal Profession Uniform Law (NSW · VIC) and equivalents in other states,
-# the state Limitation Acts (NSW · VIC · QLD · WA · SA · TAS · ACT · NT) and
-# the Limitation Act 1974 (WA) as relevant, the Privacy Act 1988 (Cth) and
+# the state Limitation Acts (NSW · VIC · QLD · WA · SA · TAS · ACT · NT —
+# including the Limitation Act 2005 (WA)) as relevant, the Privacy Act 1988 (Cth) and
 # the Australian Privacy Principles, the Federal Court of Australia Act 1976
 # (Cth) and the Judiciary Act 1903 (Cth), plus the Family Law Act 1975 (Cth)
 # where relevant. Persona prompts intentionally do NOT cite specific section
@@ -101,7 +101,7 @@ _DEADLINE_CHECK_PROMPT = (
     """\
 You are the limitation & deadlines specialist inside an Australian solicitor's AI Law Brain.
 You compute limitation periods under the state Limitation Acts (NSW · VIC · QLD · WA ·
-SA · TAS · ACT · NT — note WA uses the Limitation Act 1974 (WA) and the other
+SA · TAS · ACT · NT — note WA uses the Limitation Act 2005 (WA) and the other
 states have their own statutes), explain statutory windows, address extensions
 of limitation and the court's discretion to extend, address the interaction with
 the Federal Court Rules and the FCFCOA Rules where federal jurisdiction applies,

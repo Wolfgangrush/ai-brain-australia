@@ -95,7 +95,7 @@ LOCAL_DEFAULT_HOST = "http://localhost:11434"
 #   * "openai_compat" -- POST {base}/v1/chat/completions, Authorization: Bearer
 #                       (shared by openai / deepseek / glm / minimax)
 #   * "gemini"        -- POST {base}/v1beta/models/{model}:generateContent
-#                       with ?key=APIKEY in the query string
+#                       with x-goog-api-key header
 #
 # Adding a new provider means adding one row, not editing the dispatch
 # chain below. The dispatch in ``_cloud_complete`` keys off this table.
@@ -485,13 +485,16 @@ def _openai_compat_call(system, user, max_tokens, timeout, base_url, key, model)
 def _gemini_call(system, user, max_tokens, timeout, base_url, key, model):
     """POST /v1beta/models/{model}:generateContent to Google's Gemini API.
 
-    Gemini's wire format is its own: the API key is passed as a ``?key=...``
-    query parameter rather than an ``Authorization`` header, the body uses
-    ``contents[].parts[].text`` instead of ``messages[].content``, and the
-    response comes back as ``candidates[0].content.parts[0].text``.
+    Passes the API key in the ``x-goog-api-key`` request header rather than
+    the URL query string (so transport errors never leak the secret key), uses
+    ``contents[].parts[].text`` instead of ``messages[].content``, and unwraps
+    ``candidates[0].content.parts[0].text``.
     """
-    url = base_url.rstrip("/") + "/v1beta/models/" + model + ":generateContent?key=" + key
-    headers = {"content-type": "application/json"}
+    url = base_url.rstrip("/") + "/v1beta/models/" + model + ":generateContent"
+    headers = {
+        "content-type": "application/json",
+        "x-goog-api-key": key,
+    }
 
     parts = [{"text": user}]
     if system:

@@ -1,10 +1,12 @@
 """Test specialist agents — compliance, court, citation, calendar, stubs."""
 
+from aibrain_australia.agents import calendar_agent
 from aibrain_australia.agents.calendar_agent import (
     AUSTRALIAN_TIMEZONES,
     create_calendar_event,
     list_australian_timezones,
 )
+from aibrain_australia.agents.citation_agent import handle as handle_citation
 from aibrain_australia.agents.citation_agent import validate_citation
 from aibrain_australia.agents.compliance_agent import check_compliance
 from aibrain_australia.agents.court_agent import get_art_currency_warning, lookup_court
@@ -164,6 +166,29 @@ class TestCitationAgent:
         result = validate_citation("[2024] FCAFC 100")
         assert result["canonical"] == "[2024] FCAFC 100"
 
+    def test_fcfcoa_divisions_valid(self):
+        for code in ("FedCFamC1F", "FedCFamC1A", "FedCFamC1G", "FedCFamC2F", "FedCFamC2G"):
+            result = validate_citation(f"[2024] {code} 1166")
+            assert result["valid"], f"Expected {code} to validate: {result}"
+            assert result["type"] == "medium-neutral"
+            assert result["canonical"] == f"[2024] {code} 1166"
+
+    def test_dayal_with_party_name_and_handle(self):
+        direct = validate_citation("Dayal [2024] FedCFamC2F 1166")
+        assert direct["valid"]
+        assert direct["canonical"] == "[2024] FedCFamC2F 1166"
+
+        handled = handle_citation("Verify Dayal [2024] FedCFamC2F 1166")
+        assert handled["result"]["valid"]
+        assert handled["result"]["canonical"] == "[2024] FedCFamC2F 1166"
+
+    def test_australian_tribunals_valid(self):
+        for code in ("ART", "AATA", "NCAT", "VCAT", "QCAT", "SAT", "FWC"):
+            result = validate_citation(f"[2024] {code} 1")
+            assert result["valid"], f"Expected {code} to validate: {result}"
+            assert result["type"] == "medium-neutral"
+            assert result["canonical"] == f"[2024] {code} 1"
+
 
 class TestCalendarAgent:
     def test_create_event_success(self):
@@ -255,6 +280,20 @@ class TestCalendarAgent:
         assert "Australia/Perth" in AUSTRALIAN_TIMEZONES
         assert "Australia/Darwin" in AUSTRALIAN_TIMEZONES
 
+    def test_handle_single_timestamp_defaults_to_one_hour(self, monkeypatch, tmp_path):
+        monkeypatch.setattr(calendar_agent, "DEFAULT_CALENDAR_DIR", str(tmp_path))
+        res = calendar_agent.handle("Hearing MAT-2026-014 2026-06-09T10:00 Sydney")
+        assert res["result"]["success"] is True
+        assert res["result"]["event"]["start"].startswith("2026-06-09T10:00")
+        assert res["result"]["event"]["end"].startswith("2026-06-09T11:00")
+
+    def test_handle_single_timestamp_midnight_rollover(self, monkeypatch, tmp_path):
+        monkeypatch.setattr(calendar_agent, "DEFAULT_CALENDAR_DIR", str(tmp_path))
+        res = calendar_agent.handle("Late listing 2026-06-09T23:30 Sydney")
+        assert res["result"]["success"] is True
+        assert res["result"]["event"]["start"].startswith("2026-06-09T23:30")
+        assert res["result"]["event"]["end"].startswith("2026-06-10T00:30")
+
 
 class TestStubAgents:
     def test_matter_agent_real(self):
@@ -273,3 +312,16 @@ class TestStubAgents:
         assert result["agent"] == "deadline_agent"
         assert result["status"] != "stub"
         assert "limitation_note" in result
+
+    def test_deadline_exact_calendar_years_across_leap_years(self):
+        result = handle_deadline("breach of contract on 2020-01-01")
+        assert result["start_date"] == "2020-01-01"
+        assert result["deadline"] == "2026-01-01"
+
+    def test_deadline_defamation_across_leap_day(self):
+        result = handle_deadline("defamation published 2024-01-15")
+        assert result["deadline"] == "2025-01-15"
+
+    def test_deadline_feb29_clamps_to_feb28_in_non_leap_year(self):
+        result = handle_deadline("breach of contract on 2024-02-29")
+        assert result["deadline"] == "2030-02-28"
