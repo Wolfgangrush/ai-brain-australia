@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aibrain-australia"
-version = "0.1.0"
+version = "0.1.1"
 description = "Practice OS for Australian solo solicitors and barristers · forked from MemPalace · MIT"
 readme = "README.md"
 requires-python = ">=3.10"
